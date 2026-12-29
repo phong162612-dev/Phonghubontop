@@ -1,0 +1,56 @@
+-- PHONGHUBONTOP - giao dien mau cho Roblox Studio
+-- Dat LocalScript nay ben trong ScreenGui trong StarterGui.
+-- Anh logo da duoc gan san bang Asset ID nguoi dung cung cap.
+
+local gui = script.Parent
+gui.ResetOnSpawn = false
+
+local frame = Instance.new("Frame")
+frame.Name = "PhongHub"
+frame.Size = UDim2.fromOffset(320, 260)
+frame.Position = UDim2.new(0.5, -160, 0.5, -130)
+frame.BackgroundColor3 = Color3.fromRGB(20, 25, 35)
+frame.Parent = gui
+
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(0, 14)
+corner.Parent = frame
+
+local logo = Instance.new("ImageLabel")
+logo.Name = "Logo"
+logo.Size = UDim2.fromOffset(110, 110)
+logo.Position = UDim2.new(0.5, -55, 0, 15)
+logo.BackgroundTransparency = 1
+logo.Image = "rbxassetid://131629963202224"
+logo.ScaleType = Enum.ScaleType.Crop
+logo.Parent = frame
+
+local title = Instance.new("TextLabel")
+title.Name = "Title"
+title.Size = UDim2.new(1, -20, 0, 40)
+title.Position = UDim2.fromOffset(10, 135)
+title.BackgroundTransparency = 1
+title.Text = "PHONGHUBONTOP"
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.TextSize = 23
+title.Font = Enum.Font.GothamBold
+title.Parent = frame
+
+local closeButton = Instance.new("TextButton")
+closeButton.Name = "CloseButton"
+closeButton.Size = UDim2.fromOffset(130, 38)
+closeButton.Position = UDim2.new(0.5, -65, 1, -55)
+closeButton.Text = "ĐÓNG"
+closeButton.TextSize = 16
+closeButton.Font = Enum.Font.GothamBold
+closeButton.BackgroundColor3 = Color3.fromRGB(0, 160, 120)
+closeButton.TextColor3 = Color3.new(1, 1, 1)
+closeButton.Parent = frame
+
+local buttonCorner = Instance.new("UICorner")
+buttonCorner.CornerRadius = UDim.new(0, 8)
+buttonCorner.Parent = closeButton
+
+closeButton.Activated:Connect(function()
+    frame.Visible = false
+end)
